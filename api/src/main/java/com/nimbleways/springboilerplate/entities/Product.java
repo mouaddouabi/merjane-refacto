@@ -1,5 +1,6 @@
 package com.nimbleways.springboilerplate.entities;
 
+import com.nimbleways.springboilerplate.enums.ProductTypeEnum;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -24,8 +25,9 @@ public class Product {
     @Column(name = "available")
     private Integer available;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "type")
-    private String type;
+    private ProductTypeEnum type;
 
     @Column(name = "name")
     private String name;
@@ -38,4 +40,13 @@ public class Product {
 
     @Column(name = "season_end_date")
     private LocalDate seasonEndDate;
+
+    public boolean hasStock() {
+        return available != null && available > 0;
+    }
+
+    public void decrementAvailable() {
+        this.available = this.available - 1;
+    }
+
 }
